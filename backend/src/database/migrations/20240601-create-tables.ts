@@ -1,6 +1,6 @@
 import { QueryRunner } from 'typeorm';
 
-export class CreateTables1688312345678 extends QueryRunner {
+export class CreateTables1688312345678 {
   async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`
       CREATE TABLE IF NOT EXISTS "users" (

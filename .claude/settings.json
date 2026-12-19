@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "frontend-design@anthropic-plugin-directory": true,
+    "posthog@anthropic-plugin-directory": true,
+    "telegram@anthropic-plugin-directory": true
+  }
+}

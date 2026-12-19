@@ -85,6 +85,7 @@ export function useTasks(userId?: string) {
     updateTask,
     deleteTask,
     refreshTasks,
+    refresh: refreshTasks,
     key: refresh,
   };
 }

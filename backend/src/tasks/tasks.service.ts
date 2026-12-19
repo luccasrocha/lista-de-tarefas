@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Task } from './entities/task.entity';
+import { Task, TaskStatus } from './entities/task.entity';
 
 export interface CreateTaskDto {
   title: string;
@@ -33,7 +33,7 @@ export class TasksService {
   async create(dto: CreateTaskDto): Promise<Task> {
     const task = this.taskRepository.create({
       ...dto,
-      completed: false,
+      status: TaskStatus.TODO,
     });
     return this.taskRepository.save(task);
   }

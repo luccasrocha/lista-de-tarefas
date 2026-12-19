@@ -1,7 +1,7 @@
 import { QueryRunner } from 'typeorm';
 import { hash } from 'bcrypt';
 
-export class SeedAdmin1688312345678 extends QueryRunner {
+export class SeedAdmin1688312345678 {
   async run(queryRunner: QueryRunner): Promise<void> {
     const email = 'admin@example.com';
     const password = 'admin123';
@@ -18,6 +18,5 @@ export class SeedAdmin1688312345678 extends QueryRunner {
         NOW(),
         NOW()
     `);
-    }
   }
 }
