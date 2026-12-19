@@ -1,0 +1,52 @@
+# Dependências
+node_modules/
+.pnp
+.pnp.js
+
+# Arquivos de build
+build/
+dist/
+out/
+.vite/
+
+# Variáveis de ambiente (secrets!)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Vercel
+.vercel
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+
+# Testes / cobertura
+coverage/
+.nyc_output/
+
+# Obsidian (mantém config do vault, ignora workspace local)
+.obsidian/workspace*
+.obsidian/cache
+.trash/
+
+# Docker
+docker-compose.override.yml

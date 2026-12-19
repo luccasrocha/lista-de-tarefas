@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": ["backend/.env.example"]
+      }
+    },
+    {
+      "src": "frontend",
+      "use": "@vercel/static-tarball",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/backend/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/$1"
+    }
+  ],
+  "env": {
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "lista_de_tarefas",
+    "JWT_SECRET": "sua-chave-secreta-super-segura-aqui-32-caracteres-mínimo",
+    "NODE_ENV": "production"
+  }
+}
