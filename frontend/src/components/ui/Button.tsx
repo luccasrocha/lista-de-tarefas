@@ -1,6 +1,6 @@
 import { FC } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 type ButtonProps = {
   variant?: ButtonVariant;
@@ -19,12 +19,18 @@ export const Button: FC<ButtonProps> = ({
   onClick,
   children,
 }) => {
-  const base = 'flex items-center justify-center rounded-xl font-medium transition-all duration-200';
+  const base =
+    'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variantStyles = {
-    primary: 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500',
-    secondary: 'bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 focus:ring-neutral-500',
-    ghost: 'text-neutral-600 hover:bg-neutral-100 focus:ring-neutral-500',
+    primary:
+      'bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 shadow-soft',
+    secondary:
+      'bg-white text-neutral-900 border border-neutral-200 hover:bg-neutral-50 focus:ring-neutral-500 shadow-card',
+    ghost:
+      'text-neutral-600 hover:bg-neutral-100 focus:ring-neutral-500',
+    danger:
+      'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 shadow-soft',
   };
 
   return (

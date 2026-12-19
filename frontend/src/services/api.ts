@@ -1,5 +1,4 @@
 import axios from 'axios';
-import type { Task, CreateTaskDto, UpdateTaskDto, AuthResponse } from '../types/task';
 
 const API_BASE = (import.meta as any).env.VITE_API_URL || 'http://localhost:3000';
 
@@ -18,14 +17,27 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (res) => res,
+  (err) => {
+    if (err.response?.status === 401) {
+      localStorage.removeItem('access_token');
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login';
+      }
+    }
+    return Promise.reject(err);
+  }
+);
+
 export const authService = {
-  async login(email: string, password: string): Promise<AuthResponse> {
+  async login(email: string, password: string) {
     const { data } = await api.post('/auth/login', { email, password });
     localStorage.setItem('access_token', data.access_token);
     return data;
   },
 
-  async register(email: string, password: string): Promise<{ id: string; email: string }> {
+  async register(email: string, password: string) {
     const { data } = await api.post('/auth/register', { email, password });
     return data;
   },
@@ -40,22 +52,22 @@ export const authService = {
 };
 
 export const taskService = {
-  async getAll(userId: string): Promise<Task[]> {
+  async getAll(userId: string) {
     const { data } = await api.get('/tasks', { params: { userId } });
     return data;
   },
 
-  async create(dto: CreateTaskDto): Promise<Task> {
+  async create(dto: any) {
     const { data } = await api.post('/tasks', dto);
     return data;
   },
 
-  async update(id: string, dto: UpdateTaskDto): Promise<Task> {
+  async update(id: string, dto: any) {
     const { data } = await api.put(`/tasks/${id}`, dto);
     return data;
   },
 
-  async delete(id: string): Promise<void> {
+  async delete(id: string) {
     await api.delete(`/tasks/${id}`);
   },
 };

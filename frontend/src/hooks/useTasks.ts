@@ -1,12 +1,12 @@
 import { useState, useCallback, useEffect } from 'react';
 import { taskService } from '../services/api';
-import type { Task, CreateTaskDto, UpdateTaskDto } from '../types/task';
+import type { Task, CreateTaskDto, UpdateTaskDto, TaskFilter } from '../types/task';
 
 export function useTasks(userId?: string) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [refresh, setRefresh] = useState(0);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const loadTasks = useCallback(async () => {
     if (!userId) return;
@@ -22,25 +22,25 @@ export function useTasks(userId?: string) {
     }
   }, [userId]);
 
-  const refreshTasks = useCallback(() => {
-    setRefresh((r) => r + 1);
-  }, []);
-
   useEffect(() => {
     loadTasks();
-    return () => {};
   }, [loadTasks]);
+
+  const refresh = useCallback(() => {
+    setRefreshKey((k) => k + 1);
+  }, []);
 
   const createTask = useCallback(async (dto: CreateTaskDto) => {
     setLoading(true);
     setError(null);
     try {
       const data = await taskService.create(dto);
-      setTasks((prev) => [...prev, data]);
+      setTasks((prev) => [data, ...prev]);
       return data;
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Erro ao criar tarefa');
-      throw err;
+      const msg = err.response?.data?.message || 'Erro ao criar tarefa';
+      setError(msg);
+      throw new Error(msg);
     } finally {
       setLoading(false);
     }
@@ -56,8 +56,9 @@ export function useTasks(userId?: string) {
       );
       return data;
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Erro ao atualizar tarefa');
-      throw err;
+      const msg = err.response?.data?.message || 'Erro ao atualizar tarefa';
+      setError(msg);
+      throw new Error(msg);
     } finally {
       setLoading(false);
     }
@@ -70,12 +71,25 @@ export function useTasks(userId?: string) {
       await taskService.delete(id);
       setTasks((prev) => prev.filter((t) => t.id !== id));
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Erro ao excluir tarefa');
-      throw err;
+      const msg = err.response?.data?.message || 'Erro ao excluir tarefa';
+      setError(msg);
+      throw new Error(msg);
     } finally {
       setLoading(false);
     }
   }, []);
+
+  const filtered = (filter: TaskFilter) => {
+    if (filter === 'active') return tasks.filter((t) => !t.completed);
+    if (filter === 'completed') return tasks.filter((t) => t.completed);
+    return tasks;
+  };
+
+  const stats = {
+    total: tasks.length,
+    completed: tasks.filter((t) => t.completed).length,
+    active: tasks.filter((t) => !t.completed).length,
+  };
 
   return {
     tasks,
@@ -84,8 +98,9 @@ export function useTasks(userId?: string) {
     createTask,
     updateTask,
     deleteTask,
-    refreshTasks,
-    refresh: refreshTasks,
-    key: refresh,
+    refresh,
+    refreshKey,
+    filtered,
+    stats,
   };
 }

@@ -5,6 +5,7 @@ export interface Task {
   completed: boolean;
   userId?: string;
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface CreateTaskDto {
@@ -29,3 +30,5 @@ export interface AuthResponse {
   access_token: string;
   user: User;
 }
+
+export type TaskFilter = 'all' | 'active' | 'completed';

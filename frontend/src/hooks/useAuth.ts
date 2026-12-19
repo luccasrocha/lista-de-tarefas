@@ -15,8 +15,9 @@ export function useAuth() {
       setUser(data.user);
       return data;
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Erro ao fazer login');
-      throw err;
+      const msg = err.response?.data?.message || 'Erro ao fazer login';
+      setError(msg);
+      throw new Error(msg);
     } finally {
       setLoading(false);
     }
@@ -29,8 +30,9 @@ export function useAuth() {
       const data = await authService.register(email, password);
       return data;
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Erro ao cadastrar');
-      throw err;
+      const msg = err.response?.data?.message || 'Erro ao cadastrar';
+      setError(msg);
+      throw new Error(msg);
     } finally {
       setLoading(false);
     }
@@ -39,7 +41,17 @@ export function useAuth() {
   const logout = useCallback(() => {
     authService.logout();
     setUser(null);
+    setError(null);
   }, []);
 
-  return { user, loading, error, login, register, logout, isAuthenticated: !!user };
+  return {
+    user,
+    loading,
+    error,
+    login,
+    register,
+    logout,
+    isAuthenticated: !!user,
+    clearError: () => setError(null),
+  };
 }

@@ -7,4 +7,4 @@ export { Badge } from './Badge';
 export { Input } from './Input';
 export { Label } from './Input';
 export { InputGroup } from './Input';
-export { Spacer } from './Spacer';
+export { Spinner } from './Spinner';
